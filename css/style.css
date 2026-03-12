@@ -671,6 +671,7 @@ section {
 .about-platfrom .flex {
 	margin-top: 99px;
 	margin-bottom: 145px;
+	    gap: 60px 3.5%;
 }
 
 .flec_i3 {
