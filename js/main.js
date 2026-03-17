@@ -82,7 +82,8 @@ $(document).ready(function () {
 	$(".slide_item").each(function () {
 		$(this).width(width_sl);
 	})
-	$(".call_popup").on("click", function (e) {
+
+	$(".call_popup, a[href*='#feedback_form_pop']").on("click", function (e) {
 		e.preventDefault();
 		let pop_atr = $(this).attr("data-attr");
 		$(".overlay").fadeIn();
@@ -171,11 +172,15 @@ $(document).ready(function () {
 			let mass_item = $(this).attr("data-chapt");
 			console.log(pos_left);
 			if ($(window).width() < 480) {
-				$(".chapter_numeral").scrollLeft(mass_pos[mass_item] - 30);
+				$(".chapter_numeral").animate({
+					scrollLeft: mass_pos[mass_item] - 30 
+				}, 300);
 			} else {
 				console.log("dasdas");
 				if (pos_left > 400 || pos_left < 0) {
-					$(".chapter_numeral").scrollLeft(pos_left);
+				$(".chapter_numeral").animate({
+					scrollLeft: pos_left
+				}, 300);
 				}
 			}
 		}
@@ -204,8 +209,27 @@ $(document).ready(function () {
 	$(".clients_item").on("click", function () {
 		$(this).addClass("active").siblings().removeClass("active");
 	})
+	let set_elem = 200;
+	$(".animate_mob").each(function () {
+        let height_fr_screen = $(window).height();
+        let elem_scroll_scr = $(this).offset().top + 50;
+        let elem_i = $(this);
+        if(height_fr_screen > elem_scroll_scr) {
+            setTimeout(function () {
+                $(elem_i).addClass("active_mob");
+            }, set_elem);
+            set_elem = set_elem + 200;
+        } else {
+        }
+    })
 	$(window).scroll(function () {
+		let set_pos = $(window).scrollTop();
 		let scroll_mob2 = $(window).scrollTop() + $(window).height();
+		if (set_pos > 100) {
+			$("header").addClass("opacity_h");
+		} else {
+			$("header").removeClass("opacity_h");
+		}
 		$(".animate_mob").each(function () {
 			if ($(window).width() < 1200) {
 				elem_scroll = $(this).offset().top + 10;

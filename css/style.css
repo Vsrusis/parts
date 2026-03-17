@@ -247,6 +247,13 @@ header {
 	width: 100%;
 	z-index: 10;
 }
+.opacity_h {
+	opacity: 0.8;
+	transition: all .3s;
+}
+.opacity_h:hover {
+	opacity: 1;
+}
 
 header .logo a {
 	display: block;
@@ -350,6 +357,7 @@ h3 span {
 	display: block;
 	line-height: 100%;
 	margin-bottom: 25px;
+	text-transform: lowercase;
 }
 
 h2 {
@@ -441,7 +449,7 @@ p.bott_h {
 
 .btn.btn-sl:hover {
 	background: #0BBDC8;
-	color: #fff;
+	color: #fff !important;
 }
 
 .btn.btn-white {
@@ -713,12 +721,14 @@ section {
 	margin: 0;
 }
 
-ul.list_l {
+
+
+.flec_i3 ul {
 	margin: 0;
 	padding: 0;
 }
 
-ul.list_l li {
+.flec_i3 ul li {
 	list-style-type: none;
 	font-size: 20px;
 	color: #fff;
@@ -727,7 +737,7 @@ ul.list_l li {
 	position: relative;
 }
 
-ul.list_l li::before {
+.flec_i3 ul li::before {
 	content: url(../img/arr_li.svg);
 	position: absolute;
 	left: 9px;
@@ -2175,6 +2185,13 @@ footer ul li img {
 .mob_show {
 	display: none;
 }
+.news_page {
+	margin-top: 0;
+	padding-top: 0;
+}
+.news_page .news {
+	margin-top: 0;
+}
 
 @media screen and (max-width: 1480px) {
 	.logo_preload {
@@ -2366,13 +2383,13 @@ footer ul li img {
 		margin-top: 100px;
 	}
 
-	ul.list_l li {
+	.about-platfrom .flex .text ul li {
 		font-size: 16px;
 		margin-bottom: 10px;
 		padding-left: 26px;
 	}
 
-	ul.list_l li::before {
+	.about-platfrom .flex .text ul li::before {
 		top: 0pxs
 	}
 
@@ -2599,15 +2616,15 @@ footer ul li img {
 	}
 
 	.flec_i3 p,
-	.flec_i3 ul.list_l li {
+	.flec_i3 ul li {
 		font-size: 14px;
 	}
 
-	.flec_i3 ul.list_l li {
+	.flec_i3 ul li {
 		margin-bottom: 4px;
 	}
 
-	.flec_i3 ul.list_l li br {
+	.flec_i3 ul li br {
 		display: none;
 	}
 
